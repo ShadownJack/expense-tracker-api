@@ -3,7 +3,9 @@ package com.david.expense_tracker_api.mapper;
 import com.david.expense_tracker_api.dto.ExpenseRequest;
 import com.david.expense_tracker_api.dto.ExpenseResponse;
 import com.david.expense_tracker_api.entity.Expense;
+import org.springframework.stereotype.Component;
 
+@Component
 public class ExpenseMapper {
 
     public Expense toEntity(ExpenseRequest request) {
@@ -11,7 +13,7 @@ public class ExpenseMapper {
 
         expense.setTitle(request.title());
         expense.setDescription(request.description());
-        expense.setSubtitle(request.subtitle());
+        expense.setPriorityLevel(request.priorityLevel());
         expense.setAmount(request.amount());
         expense.setExpenseDate(request.expenseDate());
         expense.setCategory(request.category());
@@ -25,7 +27,7 @@ public class ExpenseMapper {
         return new ExpenseResponse(expense.getId(),
                 expense.getTitle(),
                 expense.getDescription(),
-                expense.getSubtitle(),
+                expense.getPriorityLevel(),
                 expense.getAmount(),
                 expense.getExpenseDate(),
                 expense.getCategory());

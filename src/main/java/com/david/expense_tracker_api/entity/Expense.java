@@ -22,11 +22,11 @@ public class Expense {
 
     @Column(nullable = false)
     private String title;
-    @Column(nullable = false)
+    @Column(nullable = true, length = 255)
     private String description;
-
-    private String subtitle;
-
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private PriorityLevel priorityLevel;
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal amount;
     @Column(nullable = false)

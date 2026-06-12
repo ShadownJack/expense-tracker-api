@@ -6,6 +6,9 @@ public enum Category {
     HEALTH,
     EDUCATION,
     ENTERTAINMENT,
+    SUBSCRIPTIONS,
+    SHOPPING,
+    HOUSING,
     BILLS,
     OTHER
 }
