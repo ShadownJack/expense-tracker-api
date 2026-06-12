@@ -1,10 +1,21 @@
 HELP.md
+
+# Maven
 target/
 .mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/
 
-### STS ###
+# IntelliJ
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VSCode
+.vscode/
+
+# Eclipse / STS
 .apt_generated
 .classpath
 .factorypath
@@ -13,13 +24,7 @@ target/
 .springBeans
 .sts4-cache
 
-### IntelliJ IDEA ###
-.idea
-*.iws
-*.iml
-*.ipr
-
-### NetBeans ###
+# NetBeans
 /nbproject/private/
 /nbbuild/
 /dist/
@@ -29,5 +34,30 @@ build/
 !**/src/main/**/build/
 !**/src/test/**/build/
 
-### VS Code ###
-.vscode/
+# Logs
+logs/
+*.log
+
+# Operating Systems
+.DS_Store
+Thumbs.db
+
+# Environment variables
+.env
+.env.local
+
+# Application secrets
+application-local.yml
+application-dev.yml
+application-prod.yml
+
+# Flyway generated files (se houver)
+flyway.conf
+
+# Coverage
+coverage/
+jacoco.exec
+
+# Temporary files
+*.tmp
+*.swp
