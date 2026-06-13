@@ -34,4 +34,5 @@ public class Expense {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Category category;
+
 }

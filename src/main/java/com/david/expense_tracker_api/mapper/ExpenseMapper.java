@@ -5,21 +5,13 @@ import com.david.expense_tracker_api.dto.ExpenseResponse;
 import com.david.expense_tracker_api.entity.Expense;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
+
 @Component
 public class ExpenseMapper {
 
     public Expense toEntity(ExpenseRequest request) {
-        Expense expense = new Expense();
-
-        expense.setTitle(request.title());
-        expense.setDescription(request.description());
-        expense.setPriorityLevel(request.priorityLevel());
-        expense.setAmount(request.amount());
-        expense.setExpenseDate(request.expenseDate());
-        expense.setCategory(request.category());
-
-
-        return expense;
+        return updateEntity(new Expense(), request);
     }
 
     public ExpenseResponse toResponse(Expense expense) {
@@ -32,5 +24,23 @@ public class ExpenseMapper {
                 expense.getExpenseDate(),
                 expense.getCategory());
     }
+
+    public Expense updateEntity(Expense expense, ExpenseRequest request){
+        expense.setTitle(request.title());
+        expense.setDescription(request.description());
+        expense.setPriorityLevel(request.priorityLevel());
+        expense.setAmount(request.amount());
+        expense.setExpenseDate(request.expenseDate());
+        expense.setCategory(request.category());
+
+        return expense;
+    }
+
+    public List<ExpenseResponse> toResponseList(List<Expense> expenses){
+        return expenses.stream().
+                map(this::toResponse)
+                .toList();
+    }
+
 
 }
